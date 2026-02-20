@@ -4,7 +4,9 @@ import { Injectable, signal } from '@angular/core';
   providedIn: 'root',
 })
 export class Studentservice {
-  private _students = signal<{firstname: string, lastname: string}[]>([]);
+  private _students = signal<{firstname: string, lastname: string}[]>([
+    {firstname:"walter", lastname:"mitty"}
+  ]);
 
   public students = this._students.asReadonly();
 

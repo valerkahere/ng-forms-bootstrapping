@@ -11,40 +11,6 @@
 <main class="container">
   <app-student></app-student>
   <app-list-student></app-list-student>
-
-  <h1>Week2 - Fav Movies App [Valerii Navalnyi, S00274450]</h1>
-  <h2>Movie List</h2>
-
-  <ul>
-  @for (m of movieService.movies(); track m; let isEven = $even;) {
-    <li [class.evenRow]="isEven" [class.oddRow]="!isEven">
-      <button
-      [disabled]="movieService.favourites().includes(m.title)"
-      type="button"
-      (click)="movieService.addFav(`${m.title}`)">Favourite</button>
-      {{ m.title }} {{ m.year }} - {{ m.director }} 
-    </li>
-  }
-  </ul>
-
-  <h2>My Favourites</h2>
-  <ul>
-    @if (movieService.favourites().length > 0) {
-    <h4>{{ movieService.favourites().length }} favorite movies</h4>
-  } @else {
-    <h4>No favourite movies found!</h4>
-  }
-  @for (m of movieService.favourites(); track m; let isEven = $even;) {
-    <li [class.evenRow]="isEven" [class.oddRow]="!isEven">
-      <button type="button" (click)="movieService.delFav($index)">Delete</button>
-      {{ m }}
-    </li>
-  } 
-
-  
-
-  </ul>
-
 </main>
 
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->

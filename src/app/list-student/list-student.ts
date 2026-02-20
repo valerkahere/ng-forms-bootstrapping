@@ -4,9 +4,11 @@ import { Component } from '@angular/core';
 import { inject } from '@angular/core';
 import { Studentservice } from '../services/studentservice';
 
+import { AddNote } from '../add-note/add-note';
+
 @Component({
   selector: 'app-list-student',
-  imports: [],
+  imports: [AddNote],
   templateUrl: './list-student.html',
   styleUrl: './list-student.css',
 })
