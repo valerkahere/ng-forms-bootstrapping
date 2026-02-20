@@ -4,16 +4,23 @@ import { Injectable, signal } from '@angular/core';
   providedIn: 'root',
 })
 export class Studentservice {
-  private _students = signal<{firstname: string, lastname: string}[]>([
-    {firstname:"walter", lastname:"mitty"}
+  private _students = signal<{id:number, firstname:string, lastname:string, note:string}[]>([
+    {
+        id:1,
+        firstname:"walter",
+        lastname:"mitty",
+        note:"bruh"
+    }
   ]);
 
   public students = this._students.asReadonly();
 
   addStudent(firstName: string, lastName: string) {
     const newStudent = {
+        id:this._students().length + 1,
         firstname:firstName,
-        lastname:lastName
+        lastname:lastName,
+        note:""
     }
 
     this._students.update(students => [...students, newStudent]);
