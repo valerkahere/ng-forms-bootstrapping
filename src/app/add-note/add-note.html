@@ -1,1 +1,9 @@
-<p>add-note works!</p>
+@if (!AddNoteVisible()) {
+    <button class="btn btn-primary" (click)="update()">Update Note</button>
+}
+@if (AddNoteVisible()) {
+    Student id : {{studentNumber()}}
+    <!-- [(ngModel)]="currentNote": This is Two-Way Data Binding. Whatever the user types into the input box is automatically saved to the currentNote variable in your TypeScript code. -->
+    <input type="text" class="form-control" id="currentNote" [(ngModel)]="currentNote" name="currentNote">
+    <button class="btn btn-primary" (click)="submit()">Save</button>
+}
