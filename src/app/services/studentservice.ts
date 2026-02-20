@@ -29,4 +29,14 @@ export class Studentservice {
   getStudents() {
     return this.students;
   }
+
+  saveNote(studentId: number, newNote: string) {
+    this._students.update(allStudents =>
+        allStudents.map(student =>
+            student.id === studentId
+            ? {...student, note: newNote}
+            : student
+        )
+    )
+  }
 }

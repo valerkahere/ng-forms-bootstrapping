@@ -7,7 +7,12 @@
         <div class="col-sm-2">
             {{ student.firstname }} {{ student.id }}
         </div>
-        <app-add-note></app-add-note>
+        <div class="col-sm-4">
+            <app-add-note
+            [studentNumber]="student.id"
+            (newNote)="saveNote(student.id, $event)"
+            ></app-add-note>
+        </div>
     </div>
 </div>
 } @empty {
